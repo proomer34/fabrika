@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fabrika</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e0f12'/%3E%3Cpath d='M9 24V8h14v4h-9v3h7v4h-7v5z' fill='%23c6ff3d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/arayuz/stil.css">
+<link rel="stylesheet" href="/arayuz/studyo.css">
+</head>
+<body>
+<header>
+  <div class="logo">Fabrika</div>
+  <nav>
+    <button data-sekme="uret" class="aktif">Üret</button>
+    <button data-sekme="fikir">Fikir</button>
+    <button data-sekme="tarifler">Tarifler</button>
+    <button data-sekme="ugc">UGC</button>
+    <button data-sekme="degistir">Değiştir</button>
+    <button data-sekme="donustur">Dönüştür</button>
+    <button data-sekme="taslak">3D Taslak</button>
+    <button data-sekme="karakterler">Karakterler</button>
+    <button data-sekme="galeri">Galeri <span id="calisan" class="rozet gizli"></span></button>
+  </nav>
+  <div class="harcama">Bu ay: <b id="ay-toplami">$0</b> <button class="simge" id="ayarlar-ac" title="Ayarlar" onclick="ayarlarAc()">⚙</button></div>
+</header>
+
+<main>
+  <!-- STÜDYO: açılış ekranı, tek kapı (arayuz/studyo.js) -->
+  <section id="studyo" class="sekme gizli"></section>
+  <!-- BASİT MOD -->
+  <section id="basit" class="sekme gizli"></section>
+  <!-- ÜRET -->
+  <section id="uret" class="sekme">
+    <div class="modlar" id="modlar"></div>
+    <div class="iki-sutun">
+      <aside class="model-liste">
+        <h3>Model</h3>
+        <div id="modeller"></div>
+        <details class="ara-kutu">
+          <summary>Katalogda ara</summary>
+          <input id="ara-q" placeholder="ör. kling, wan, upscale…">
+          <div id="ara-sonuc"></div>
+        </details>
+      </aside>
+      <div class="form-alan">
+        <div id="sablon-cubugu" class="is-alt sablon-cubugu"></div>
+        <div id="model-baslik"></div>
+        <div id="ekstra"></div>
+        <form id="form" onsubmit="return false"></form>
+        <button id="fiyat-al" class="ana-buton">Fiyatı gör ve üret</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FİKİR (beyin fırtınası) -->
+  <section id="fikir" class="sekme gizli">
+    <p class="ipucu">Tek brief'ten birden çok farklı fikir: önce fikirleri yazdır (ucuz), beğendiklerini seç/düzelt, sonra her fikirden istediğin kadar görsel üret.</p>
+    <div class="fikir-duzen">
+      <div class="panel" id="fk-1"></div>
+      <div>
+        <div class="panel" id="fk-2"></div>
+        <div id="fk-sonuc"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TARİFLER -->
+  <section id="tarifler" class="sekme gizli">
+    <p class="ipucu">Tarif = hazır prompt + model + ayar. Sadece gerekenleri doldur.</p>
+    <div class="kartlar" id="tarif-liste"></div>
+    <div id="tarif-form-alan" class="gizli">
+      <button class="geri" id="tarif-geri">← Tarifler</button>
+      <h2 id="tarif-ad"></h2>
+      <p id="tarif-aciklama" class="ipucu"></p>
+      <form id="tarif-form" onsubmit="return false"></form>
+      <button id="tarif-fiyat" class="ana-buton">Fiyatı gör ve üret</button>
+    </div>
+  </section>
+
+  <!-- UGC -->
+  <section id="ugc" class="sekme gizli">
+    <p class="ipucu">Karakterin, ürününü telefonla çekmiş gibi anlatan dikey video. 4 adım: bilgiler → senaryo → anahtar kare → ses ve video.</p>
+    <div class="ugc-adimlar">
+      <div class="panel" id="ugc-1"></div>
+      <div class="panel" id="ugc-2"></div>
+      <div class="panel" id="ugc-3"></div>
+      <div class="panel" id="ugc-4"></div>
+    </div>
+  </section>
+
+  <!-- DEĞİŞTİR -->
+  <section id="degistir" class="sekme gizli">
+    <p class="ipucu">Bir video yükle; içindeki kişileri bulalım, hangisini hangi karakterinle değiştireceğini seç.</p>
+    <div class="iki-sutun genis">
+      <div class="panel">
+        <h3>1. Video</h3>
+        <div id="dg-video-alan"></div>
+        <button id="dg-analiz" class="ana-buton" style="margin-top:10px">Videoyu analiz et (ücretsiz)</button>
+        <div id="dg-analiz-sonuc"></div>
+      </div>
+      <div class="panel" id="dg-ayarlar">
+        <h3>2. Ayarlar</h3>
+        <p class="ipucu">Önce videoyu analiz et.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DÖNÜŞTÜR (video→video) -->
+  <section id="donustur" class="sekme gizli">
+    <p class="ipucu">Bir klibin hareketini, kamerasını ve zamanlamasını koru; karakteri, nesneyi, mekânı ya da stili değiştir.</p>
+    <div id="dn-kok"></div>
+  </section>
+
+  <!-- 3D TASLAK -->
+  <section id="taslak" class="sekme gizli">
+    <div class="taslak-duzen">
+      <div class="taslak-sol">
+        <div class="arac-cubugu" id="ts-araclar"></div>
+        <div class="tuval-kutu" id="ts-tuval-kutu">
+          <div class="tuval-bilgi" id="ts-bilgi"></div>
+        </div>
+        <div class="arac-cubugu" id="ts-zaman"></div>
+        <div id="ts-secili" class="ipucu"></div>
+        <details class="ipucu"><summary>Nasıl kullanılır?</summary>
+          <ol>
+            <li>En kolayı: sağdaki <b>💬 Sahne asistanı</b>na ne istediğini yaz ("kafe kur, iki kişi masada otursun"); her cevap ↺ ile geri alınır. Elle düzenleme her zaman açık.</li>
+            <li>Üstten nesne ekle (İnsan = gri manken; "Diğer nesneler" menüsünde sandalye, kanepe, kapı, bina, köpek…; "Şablon" hazır mekân kurar). Seçili mankenin pozu ve her nesnenin <b>Referansı</b> (kişi/görsel) alttaki satırdan ayarlanır. Nesneye tıkla, okları sürükleyerek taşı; W/E/R = taşı/döndür/ölçekle, Del = sil.</li>
+            <li><b>A</b> modunda her şeyin başlangıç hâlini kur. <b>B</b> moduna geç ve hareket edecek nesneleri bitiş yerine taşı.</li>
+            <li>Kamera: görünümü fareyle ayarla (sürükle = döndür, sağ tık = kaydır, tekerlek = yakınlaş) ve "Kamerayı buraya ayarla"ya bas. A ve B için ayrı ayrı yap; kamera A'dan B'ye kayar.</li>
+            <li>"Çekim kamerası"nı açıp ▶ ile önizle, sonra sağdaki "Kil render oluştur"a bas.</li>
+            <li>İpuçları: her çekimde tek bir kamera fikri; önemli her şey ilk karede görünsün; hızlar sabit olsun.</li>
+          </ol>
+        </details>
+      </div>
+      <div class="panel taslak-sohbet" id="ts-sohbet"></div>
+      <div class="taslak-sag">
+        <div class="panel" id="ts-1"></div>
+        <div class="panel" id="ts-2"></div>
+        <div class="panel" id="ts-3"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KARAKTERLER -->
+  <section id="karakterler" class="sekme gizli">
+    <div class="ust-cubuk">
+      <button id="yeni-karakter-ac" class="ana-buton">+ Yeni karakter</button>
+    </div>
+    <div id="yeni-karakter" class="panel gizli">
+      <h3>Yeni karakter</h3>
+      <label>Ad <input id="yk-ad" placeholder="ör. Ayşe"></label>
+      <label>Tanım <textarea id="yk-tanim" rows="2" placeholder="ör. 28 yaşında, kısa kahverengi saçlı, güler yüzlü kadın"></textarea></label>
+      <div class="sekme-ici">
+        <button data-yk="foto" class="aktif">Fotoğraf / görsel yükle</button>
+        <button data-yk="ai">AI ile üret</button>
+      </div>
+      <div id="yk-foto">
+        <input type="file" id="yk-dosyalar" accept="image/*" multiple>
+        <p class="ipucu">Farklı açılardan 1–4 net yüz fotoğrafı en iyi sonucu verir.</p>
+        <button id="yk-kaydet" class="ana-buton">Kaydet</button>
+      </div>
+      <div id="yk-ai" class="gizli">
+        <label>Kaç aday? <select id="yk-adet"><option>1</option><option>2</option><option>3</option><option selected>4</option></select></label>
+        <label>Model <select id="yk-model">
+          <option value="fal-ai/nano-banana">Nano Banana (ucuz)</option>
+          <option value="bytedance/seedream/v5/flash/text-to-image">Seedream 5 Flash (ucuz)</option>
+          <option value="fal-ai/nano-banana-pro">Nano Banana Pro (kaliteli)</option>
+        </select></label>
+        <button id="yk-ai-uret" class="ana-buton">Fiyatı gör ve aday üret</button>
+        <p class="ipucu">Adaylar hazır olunca aşağıda "Adaylar" bölümünde görünür, beğendiğini seçersin.</p>
+      </div>
+    </div>
+    <div id="adaylar"></div>
+    <div class="kartlar" id="karakter-liste"></div>
+  </section>
+
+  <!-- GALERİ -->
+  <section id="galeri" class="sekme gizli">
+    <div class="galeri-arac is-alt" id="galeri-arac"></div>
+    <div class="kartlar galeri" id="is-liste"></div>
+  </section>
+</main>
+
+<!-- ONAY -->
+<div id="onay" class="perde gizli">
+  <div class="pencere">
+    <h2>Satın alma onayı</h2>
+    <div id="onay-icerik"></div>
+    <div class="dugmeler">
+      <button id="onay-iptal">Vazgeç</button>
+      <button id="onay-evet" class="ana-buton">Onayla ve üret</button>
+    </div>
+  </div>
+</div>
+
+<div id="bildirim" class="bildirim gizli"></div>
+<script src="/arayuz/uygulama.js"></script>
+<script src="/arayuz/degistir.js"></script>
+<script src="/arayuz/ugc.js"></script>
+<script src="/arayuz/fikir.js"></script>
+<script src="/arayuz/duzenle.js"></script>
+<script src="/arayuz/donustur.js"></script>
+<script type="importmap">{"imports": {"three": "/arayuz/vendor/three/three.module.js", "three/addons/": "/arayuz/vendor/three/"}}</script>
+<script type="module" src="/arayuz/taslak.js"></script>
+<script type="module" src="/arayuz/basit.js"></script>
+<script type="module" src="/arayuz/basit_donustur.js"></script>
+<script type="module" src="/arayuz/basit_sahne.js"></script>
+<script type="module" src="/arayuz/basit_urun.js"></script>
+<script type="module" src="/arayuz/basit_kapak.js"></script>
+<script type="module" src="/arayuz/basit_tarif.js"></script>
+<script type="module" src="/arayuz/basit_hikaye.js"></script>
+<script type="module" src="/arayuz/basit_a.js"></script>
+<script type="module" src="/arayuz/basit_kit.js"></script>
+<script type="module" src="/arayuz/studyo.js"></script>
+</body>
+</html>

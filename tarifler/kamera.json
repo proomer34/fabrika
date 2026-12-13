@@ -1,0 +1,14 @@
+[
+  {"id": "yok", "etiket": "Kamera hareketi yok", "prompt": ""},
+  {"id": "dolly-in", "etiket": "Yavaş yaklaşma (dolly in)", "prompt": "slow, smooth dolly-in toward the subject, steady cinematic movement"},
+  {"id": "dolly-out", "etiket": "Uzaklaşma (dolly out)", "prompt": "slow dolly-out pulling away from the subject, revealing the surroundings"},
+  {"id": "orbit", "etiket": "Etrafında dönme (orbit)", "prompt": "camera orbits 180 degrees around the subject at eye level, smooth arc movement"},
+  {"id": "bullet-time", "etiket": "Bullet time 360°", "prompt": "frozen moment bullet-time effect, camera sweeps 360 degrees around the subject while time is nearly stopped"},
+  {"id": "crane-up", "etiket": "Vinç yükselme (crane up)", "prompt": "crane shot rising up and tilting down over the scene, grand reveal"},
+  {"id": "crash-zoom", "etiket": "Hızlı zoom (crash zoom)", "prompt": "sudden fast crash zoom into the subject's face"},
+  {"id": "handheld", "etiket": "Elde çekim (handheld)", "prompt": "handheld smartphone camera, natural slight shake, casual documentary feel"},
+  {"id": "tracking", "etiket": "Takip çekimi (tracking)", "prompt": "tracking shot following the subject from the side as they move"},
+  {"id": "fpv", "etiket": "FPV drone dalışı", "prompt": "FPV drone shot diving fast toward the subject then swooping past"},
+  {"id": "tilt-up", "etiket": "Aşağıdan yukarı (tilt up)", "prompt": "camera tilts up slowly from the ground to reveal the subject"},
+  {"id": "sabit", "etiket": "Sabit kamera (tripod)", "prompt": "static locked-off tripod shot, no camera movement"}
+]

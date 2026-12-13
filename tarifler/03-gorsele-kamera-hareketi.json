@@ -1,0 +1,13 @@
+{
+  "ad": "Görsele kamera hareketi",
+  "aciklama": "Bir görseli seçtiğin kamera hareketiyle 5 saniyelik videoya çevirir (ekonomik model).",
+  "tur": "video",
+  "endpoint": "fal-ai/bytedance/seedance/v1/pro/fast/image-to-video",
+  "alanlar": [
+    {"ad": "gorsel", "tur": "gorsel", "etiket": "Başlangıç görseli", "hedef": "image_url"},
+    {"ad": "hareket", "tur": "secim", "etiket": "Kamera hareketi", "kaynak": "kamera"},
+    {"ad": "aksiyon", "tur": "metin", "etiket": "Sahnede ne olsun?", "varsayilan": "subtle natural motion", "zorunlu": false}
+  ],
+  "prompt": "{aksiyon}. Camera: {hareket}.",
+  "sabit": {"duration": "5", "resolution": "720p"}
+}

@@ -1,0 +1,107 @@
+{
+ "kafe": {
+  "baslik": "Kafe",
+  "nesneler": [
+   {"tur": "duvar", "ad": "Arka duvar", "konum": [0, -3.9], "boyut": [8, 2.8, 0.2]},
+   {"tur": "pencere", "ad": "Pencere", "konum": [-2.6, -3.9]},
+   {"tur": "tezgah", "ad": "Tezgah", "konum": [0.8, -3.2], "boyut": [2.4, 0.95, 0.6]},
+   {"tur": "sise", "ad": "Şişe", "konum": [1.6, -3.2]},
+   {"tur": "masa", "ad": "Masa 1", "konum": [-1.3, -0.4], "boyut": [0.8, 0.75, 0.8]},
+   {"tur": "sandalye", "ad": "Sandalye 1a", "konum": [-1.3, 0.25], "yon_derece": 180},
+   {"tur": "sandalye", "ad": "Sandalye 1b", "konum": [-1.3, -1.05], "yon_derece": 0},
+   {"tur": "fincan", "ad": "Fincan 1", "konum": [-1.45, -0.3]},
+   {"tur": "fincan", "ad": "Fincan 2", "konum": [-1.15, -0.55]},
+   {"tur": "masa", "ad": "Masa 2", "konum": [1.4, -0.6], "boyut": [0.8, 0.75, 0.8]},
+   {"tur": "sandalye", "ad": "Sandalye 2a", "konum": [1.4, 0.05], "yon_derece": 180},
+   {"tur": "sandalye", "ad": "Sandalye 2b", "konum": [1.4, -1.25], "yon_derece": 0},
+   {"tur": "agac", "ad": "Saksı bitkisi", "konum": [3.3, -3.2], "olcek": 0.4}
+  ],
+  "kamera": {"A": {"konum": [0, 1.6, 4.6], "bakis": [-0.4, 1.0, -1.0], "mm": 26}}
+ },
+ "oda": {
+  "baslik": "Oturma odası",
+  "nesneler": [
+   {"tur": "duvar", "ad": "Arka duvar", "konum": [0, -3], "boyut": [6, 2.7, 0.15]},
+   {"tur": "duvar", "ad": "Sol duvar", "konum": [-3, 0], "yon_derece": 90, "boyut": [6, 2.7, 0.15]},
+   {"tur": "kapi", "ad": "Kapı", "konum": [2, -3]},
+   {"tur": "pencere", "ad": "Pencere", "konum": [-3, -0.6], "yon_derece": 90},
+   {"tur": "kanepe", "ad": "Kanepe", "konum": [0, -2.4]},
+   {"tur": "masa", "ad": "Sehpa", "konum": [0, -1.2], "boyut": [1.0, 0.4, 0.55]},
+   {"tur": "kitap", "ad": "Kitap", "konum": [0.2, -1.2]},
+   {"tur": "agac", "ad": "Saksı bitkisi", "konum": [-2.4, -2.4], "olcek": 0.35}
+  ],
+  "kamera": {"A": {"konum": [0.6, 1.5, 3.6], "bakis": [0, 0.8, -1.6], "mm": 24}}
+ },
+ "sokak": {
+  "baslik": "Sokak",
+  "nesneler": [
+   {"tur": "yol", "ad": "Yol", "konum": [0, -6], "boyut": [7, 0.02, 40]},
+   {"tur": "kaldirim", "ad": "Sol kaldırım", "konum": [-5, -6], "boyut": [3, 0.12, 40]},
+   {"tur": "kaldirim", "ad": "Sağ kaldırım", "konum": [5, -6], "boyut": [3, 0.12, 40]},
+   {"tur": "bina", "ad": "Sol bina 1", "konum": [-10.6, -4], "yon_derece": 90, "boyut": [9, 12, 8]},
+   {"tur": "bina", "ad": "Sol bina 2", "konum": [-10.6, -14], "yon_derece": 90, "boyut": [10, 9, 8]},
+   {"tur": "bina", "ad": "Sağ bina 1", "konum": [10.6, -6], "yon_derece": -90, "boyut": [12, 14, 8]},
+   {"tur": "lamba", "ad": "Lamba 1", "konum": [-3.8, -2], "yon_derece": 90},
+   {"tur": "lamba", "ad": "Lamba 2", "konum": [3.8, -12], "yon_derece": -90},
+   {"tur": "agac", "ad": "Ağaç 1", "konum": [-5.6, 3]},
+   {"tur": "araba", "ad": "Araba", "konum": [1.8, -9], "yon_derece": 180}
+  ],
+  "kamera": {"A": {"konum": [0.8, 1.6, 9], "bakis": [0, 1.6, -6], "mm": 26}}
+ },
+ "sinif": {
+  "baslik": "Sınıf",
+  "nesneler": [
+   {"tur": "duvar", "ad": "Ön duvar", "konum": [0, -4], "boyut": [8, 3, 0.2]},
+   {"tur": "kutu", "ad": "Tahta", "konum": [0, 0.9, -3.86], "boyut": [3, 1.1, 0.06]},
+   {"tur": "masa", "ad": "Öğretmen masası", "konum": [-2.3, -2.8], "boyut": [1.4, 0.78, 0.7]},
+   {"tur": "masa", "ad": "Sıra 1", "konum": [-1.5, -1.2], "boyut": [1.1, 0.72, 0.5]},
+   {"tur": "masa", "ad": "Sıra 2", "konum": [1.5, -1.2], "boyut": [1.1, 0.72, 0.5]},
+   {"tur": "masa", "ad": "Sıra 3", "konum": [-1.5, 0.4], "boyut": [1.1, 0.72, 0.5]},
+   {"tur": "masa", "ad": "Sıra 4", "konum": [1.5, 0.4], "boyut": [1.1, 0.72, 0.5]},
+   {"tur": "sandalye", "ad": "Sandalye 1", "konum": [-1.5, -0.7], "yon_derece": 180},
+   {"tur": "sandalye", "ad": "Sandalye 2", "konum": [1.5, -0.7], "yon_derece": 180},
+   {"tur": "sandalye", "ad": "Sandalye 3", "konum": [-1.5, 0.9], "yon_derece": 180},
+   {"tur": "sandalye", "ad": "Sandalye 4", "konum": [1.5, 0.9], "yon_derece": 180},
+   {"tur": "kitap", "ad": "Kitap", "konum": [-1.5, -1.2]}
+  ],
+  "kamera": {"A": {"konum": [2.6, 1.7, 4.2], "bakis": [0, 1.0, -2], "mm": 24}}
+ },
+ "sinav_salonu": {
+  "baslik": "Sınav salonu",
+  "nesneler": [
+   {"tur": "duvar", "ad": "Ön duvar", "konum": [0, -4.5], "boyut": [10, 3.2, 0.2]},
+   {"tur": "kutu", "ad": "Saat", "konum": [0, 2.3, -4.36], "boyut": [0.4, 0.4, 0.06]},
+   {"tur": "masa", "ad": "Gözetmen masası", "konum": [0, -3.4], "boyut": [1.6, 0.78, 0.7]},
+   {"tur": "masa", "ad": "Sıra 1", "konum": [-2, -1.6], "boyut": [0.7, 0.72, 0.5]},
+   {"tur": "masa", "ad": "Sıra 2", "konum": [0, -1.6], "boyut": [0.7, 0.72, 0.5]},
+   {"tur": "masa", "ad": "Sıra 3", "konum": [2, -1.6], "boyut": [0.7, 0.72, 0.5]},
+   {"tur": "masa", "ad": "Sıra 4", "konum": [-2, 0.2], "boyut": [0.7, 0.72, 0.5]},
+   {"tur": "masa", "ad": "Sıra 5", "konum": [0, 0.2], "boyut": [0.7, 0.72, 0.5]},
+   {"tur": "masa", "ad": "Sıra 6", "konum": [2, 0.2], "boyut": [0.7, 0.72, 0.5]},
+   {"tur": "sandalye", "ad": "Sandalye 1", "konum": [-2, -1.1], "yon_derece": 180},
+   {"tur": "sandalye", "ad": "Sandalye 2", "konum": [0, -1.1], "yon_derece": 180},
+   {"tur": "sandalye", "ad": "Sandalye 3", "konum": [2, -1.1], "yon_derece": 180},
+   {"tur": "sandalye", "ad": "Sandalye 4", "konum": [-2, 0.7], "yon_derece": 180},
+   {"tur": "sandalye", "ad": "Sandalye 5", "konum": [0, 0.7], "yon_derece": 180},
+   {"tur": "sandalye", "ad": "Sandalye 6", "konum": [2, 0.7], "yon_derece": 180},
+   {"tur": "insan", "ad": "Gözetmen", "konum": [1.4, -3.4], "bak": "Sıra 5"}
+  ],
+  "kamera": {"A": {"konum": [0.3, 2.2, 4.4], "bakis": [0, 0.9, -1.6], "mm": 24}}
+ },
+ "araba_ici": {
+  "baslik": "Araba içi",
+  "nesneler": [
+   {"tur": "sandalye", "ad": "Sürücü koltuğu", "konum": [-0.4, 0]},
+   {"tur": "sandalye", "ad": "Yolcu koltuğu", "konum": [0.4, 0]},
+   {"tur": "insan", "ad": "Sürücü", "konum": [-0.4, 0], "poz": "oturuyor"},
+   {"tur": "insan", "ad": "Yolcu", "konum": [0.4, 0], "poz": "oturuyor"},
+   {"tur": "kutu", "ad": "Torpido", "konum": [0, 0.55, 0.95], "boyut": [1.7, 0.4, 0.4]},
+   {"tur": "kure", "ad": "Direksiyon", "konum": [-0.4, 0.92, 0.7], "boyut": [0.38, 0.38, 0.05]},
+   {"tur": "kutu", "ad": "Tavan", "konum": [0, 1.45, 0], "boyut": [1.8, 0.05, 2.2]},
+   {"tur": "kutu", "ad": "Sol kapı", "konum": [-0.95, 0.3, 0], "boyut": [0.06, 0.7, 2.0]},
+   {"tur": "kutu", "ad": "Sağ kapı", "konum": [0.95, 0.3, 0], "boyut": [0.06, 0.7, 2.0]}
+  ],
+  "kamera": {"A": {"konum": [0, 1.25, 2.1], "bakis": [0, 1.1, 0], "mm": 22}},
+  "oran": "16:9"
+ }
+}

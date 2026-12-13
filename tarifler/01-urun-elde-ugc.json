@@ -1,0 +1,13 @@
+{
+  "ad": "Ürünü elinde tutan karakter (UGC kare)",
+  "aciklama": "Karakterin, ürünü eline alıp telefonla selfie çekiyormuş gibi gösterildiği dikey bir fotoğraf. Sonra video yapılabilir.",
+  "tur": "gorsel",
+  "endpoint": "fal-ai/nano-banana/edit",
+  "alanlar": [
+    {"ad": "karakter", "tur": "karakter", "etiket": "Karakter", "hedef": "image_urls"},
+    {"ad": "urun", "tur": "gorsel", "etiket": "Ürün fotoğrafı", "hedef": "image_urls"},
+    {"ad": "ortam", "tur": "metin", "etiket": "Ortam", "varsayilan": "a bright modern apartment kitchen", "zorunlu": false}
+  ],
+  "prompt": "Authentic UGC-style smartphone selfie photo, vertical. The person from the first reference image ({karakter}) is holding the product from the second reference image close to the camera, smiling naturally, in {ortam}. Keep the person's face and the product's label/design exactly as in the references. Natural window light, slight phone-camera look, realistic.",
+  "sabit": {"aspect_ratio": "9:16", "num_images": 1}
+}

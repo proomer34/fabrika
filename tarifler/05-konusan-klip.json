@@ -1,0 +1,18 @@
+{
+  "ad": "Konuşan karakter klibi (sesli)",
+  "aciklama": "Karakter görseli kameraya bakıp yazdığın cümleyi söyler. Ses modelin kendi sesi (Veo 3.1 Lite).",
+  "tur": "video",
+  "endpoint": "fal-ai/veo3.1/lite/image-to-video",
+  "alanlar": [
+    {"ad": "gorsel", "tur": "gorsel", "etiket": "Karakter görseli (yüz net görünmeli)", "hedef": "image_url"},
+    {"ad": "dil", "tur": "secim", "etiket": "Dil", "secenekler": [
+      {"id": "tr", "etiket": "Türkçe", "prompt": "Turkish"},
+      {"id": "en", "etiket": "İngilizce", "prompt": "English"},
+      {"id": "ro", "etiket": "Romence", "prompt": "Romanian"}
+    ]},
+    {"ad": "replik", "tur": "uzun_metin", "etiket": "Söyleyeceği cümle", "varsayilan": ""},
+    {"ad": "ton", "tur": "metin", "etiket": "Ton", "varsayilan": "friendly and excited", "zorunlu": false}
+  ],
+  "prompt": "The person looks into the phone camera and says in {dil}, in a {ton} tone: \"{replik}\". Natural lip sync, casual handheld selfie video, realistic, no subtitles, no music.",
+  "sabit": {"duration": "8s", "generate_audio": true, "aspect_ratio": "9:16"}
+}

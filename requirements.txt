@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+httpx
+pydantic
+python-multipart
+Pillow
+fal-client
+python-dotenv

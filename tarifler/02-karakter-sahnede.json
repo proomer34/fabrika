@@ -1,0 +1,17 @@
+{
+  "ad": "Karakteri sahneye koy",
+  "aciklama": "Kayıtlı karakteri yazdığın sahneye, yüzünü koruyarak yerleştirir.",
+  "tur": "gorsel",
+  "endpoint": "fal-ai/nano-banana/edit",
+  "alanlar": [
+    {"ad": "karakter", "tur": "karakter", "etiket": "Karakter", "hedef": "image_urls"},
+    {"ad": "sahne", "tur": "uzun_metin", "etiket": "Sahne (ne yapıyor, nerede?)", "varsayilan": "walking through a busy night market, neon lights"},
+    {"ad": "oran", "tur": "secim", "etiket": "Oran", "secenekler": [
+      {"id": "dikey", "etiket": "Dikey 9:16", "prompt": "", "girdi": {"aspect_ratio": "9:16"}},
+      {"id": "yatay", "etiket": "Yatay 16:9", "prompt": "", "girdi": {"aspect_ratio": "16:9"}},
+      {"id": "kare", "etiket": "Kare 1:1", "prompt": "", "girdi": {"aspect_ratio": "1:1"}}
+    ]}
+  ],
+  "prompt": "Cinematic photo of the person from the reference image ({karakter}) {sahne}. Keep the face, hair and identity exactly the same as the reference. Realistic lighting, shallow depth of field, 35mm film look.",
+  "sabit": {"num_images": 1}
+}

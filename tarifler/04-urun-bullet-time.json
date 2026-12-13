@@ -1,0 +1,16 @@
+{
+  "ad": "Ürün bullet time",
+  "aciklama": "Ürün havada donarken kamera etrafında döner; reklam kapanışı için.",
+  "tur": "video",
+  "endpoint": "fal-ai/kling-video/v2.5-turbo/standard/image-to-video",
+  "alanlar": [
+    {"ad": "urun", "tur": "gorsel", "etiket": "Ürün fotoğrafı", "hedef": "image_url"},
+    {"ad": "efekt", "tur": "secim", "etiket": "Efekt", "secenekler": [
+      {"id": "su", "etiket": "Su sıçraması", "prompt": "water splashes frozen in mid-air around it"},
+      {"id": "toz", "etiket": "Renkli toz", "prompt": "colorful powder explosion frozen in mid-air around it"},
+      {"id": "temiz", "etiket": "Temiz beyaz fon", "prompt": "on a clean seamless white studio background"}
+    ]}
+  ],
+  "prompt": "The product floats in mid-air, {efekt}. Bullet-time effect: time is frozen while the camera smoothly sweeps 360 degrees around the product. Premium commercial lighting, keep the product's design and label exactly the same.",
+  "sabit": {"duration": "5"}
+}
